@@ -29,7 +29,7 @@ The empty template with sample text in every style is in [`assets/vanemmerik-tem
 
 Update later with `/plugin marketplace update emmerik-claude`.
 
-**claude.ai** (web, desktop and mobile chats): download `word-document.zip` from the [latest release](https://github.com/KitsuNekoni/emmerik-claude/releases/latest), then upload it under Settings → Capabilities → Skills. Code execution must be on.
+**claude.ai** (web, desktop and mobile chats): download `word-document.zip` (the skill, `SKILL.md` at the root) or `emmerik-plugin.zip` (the whole plugin) from the [latest release](https://github.com/KitsuNekoni/emmerik-claude/releases/latest) and upload it under Settings → Capabilities → Skills. Code execution must be on.
 
 ## Develop
 
@@ -43,13 +43,13 @@ Sources are in `src/`; everything in the skill folder except `SKILL.md` and the 
 | `src/paths.mjs` | finds `assets/` both from `src/` and from the bundled `scripts/` |
 | `src/render-assets.mjs` | renders `assets-src/favicon.svg` and the pastel band to PNG (the only use of `sharp`) |
 | `src/build-template.mjs` | the empty template in `assets/` |
-| `src/zip-skill.mjs` | `dist/word-document.zip` for claude.ai |
+| `src/zip-skill.mjs` | `dist/word-document.zip` and `dist/emmerik-plugin.zip` for claude.ai |
 
 ```bash
 npm run build     # = scripts/build.sh: npm ci, render assets, bundle with esbuild, build template, zip
 ```
 
-Release a change: bump `version` in `plugins/emmerik/.claude-plugin/plugin.json`, run the build, commit (including the bundled `scripts/md2docx.mjs`), push, and attach `dist/word-document.zip` to a new GitHub release.
+Release a change: bump `version` in `plugins/emmerik/.claude-plugin/plugin.json`, run the build, commit (including the bundled `scripts/md2docx.mjs`), push, and attach both zips in `dist/` to a new GitHub release.
 
 ## Licences
 
