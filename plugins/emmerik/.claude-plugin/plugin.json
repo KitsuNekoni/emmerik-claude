@@ -1,0 +1,11 @@
+{
+  "name": "emmerik",
+  "description": "Personal skills of Mitchel van Emmerik. word-document: Word documents (.docx) from Markdown in the vanemmerik.net house style.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Mitchel van Emmerik",
+    "url": "https://www.vanemmerik.net"
+  },
+  "homepage": "https://github.com/KitsuNekoni/emmerik-claude",
+  "repository": "https://github.com/KitsuNekoni/emmerik-claude"
+}

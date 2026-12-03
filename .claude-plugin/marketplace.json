@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "emmerik-claude",
+  "description": "Mitchel van Emmerik's own Claude skills",
+  "owner": {
+    "name": "Mitchel van Emmerik",
+    "url": "https://www.vanemmerik.net"
+  },
+  "plugins": [
+    {
+      "name": "emmerik",
+      "description": "Personal skills of Mitchel van Emmerik. word-document: Word documents (.docx) from Markdown in the vanemmerik.net house style.",
+      "author": { "name": "Mitchel van Emmerik", "url": "https://www.vanemmerik.net" },
+      "source": "./plugins/emmerik",
+      "category": "productivity",
+      "homepage": "https://github.com/KitsuNekoni/emmerik-claude"
+    }
+  ]
+}

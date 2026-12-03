@@ -1,0 +1,16 @@
+{
+  "name": "emmerik-claude",
+  "private": true,
+  "type": "module",
+  "description": "Mitchel van Emmerik's Claude skills, packaged as a Claude Code plugin marketplace.",
+  "scripts": {
+    "build": "bash scripts/build.sh"
+  },
+  "devDependencies": {
+    "docx": "9.16.2",
+    "esbuild": "0.28.2",
+    "jszip": "3.10.2",
+    "marked": "18.4.0",
+    "sharp": "0.35.6"
+  }
+}

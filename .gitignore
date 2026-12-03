@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.docx
+!plugins/emmerik/skills/word-document/assets/vanemmerik-template.docx
+*:Zone.Identifier
