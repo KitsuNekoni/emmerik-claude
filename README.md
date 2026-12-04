@@ -8,7 +8,7 @@ Personal Claude skills of [Mitchel van Emmerik](https://www.vanemmerik.net), pac
 
 Writes Word documents (.docx) in the vanemmerik.net house style: logo and name in the header, a pastel band along the top, Geist embedded, the site's colours as Word theme and styles, page numbers in the footer, and every chapter on a new page.
 
-Claude writes the content as Markdown and converts it with a bundled script. Ask for "a memo / report / quote / letter as a Word document" and the skill takes over. You can also run the converter yourself:
+Claude writes the content as Markdown, runs a humanize pass over the prose (the `humanizer` skill when it is installed, otherwise a built-in checklist), and converts it with a bundled script. Ask for "a memo / report / quote / letter as a Word document" and the skill takes over. You can also run the converter yourself:
 
 ```bash
 node plugins/emmerik/skills/word-document/scripts/md2docx.mjs document.md [document.docx]

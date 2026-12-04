@@ -22,10 +22,36 @@ Without an output path the .docx lands next to the .md with the same name. It pr
    - On claude.ai: write the .md in the working directory and the .docx to the outputs folder (`/mnt/user-data/outputs/`), so Mitchel can download it.
    - Use a short kebab-case file name. Keep the .md next to the .docx where possible, so he can edit and convert again.
 2. **Write the Markdown** with front matter (see below), in the language of the request.
-3. **Convert** with the script and check that it printed the output path and no unexpected warnings.
-4. **Deliver** the .docx: in Claude Code with SendUserFile (`display: "attach"`), on claude.ai as a file link. Say in one line where the .md is.
+3. **Humanize the prose** before converting. Every document goes out in Mitchel's own voice, so it must not read like generated text. See [Humanize](#humanize) below.
+4. **Convert** with the script and check that it printed the output path and no unexpected warnings.
+5. **Deliver** the .docx: in Claude Code with SendUserFile (`display: "attach"`), on claude.ai as a file link. Say in one line where the .md is.
 
-To change a document later: edit the .md and convert again. Do not edit the .docx itself.
+To change a document later: edit the .md, humanize the changed parts, and convert again. Do not edit the .docx itself.
+
+Skip the humanize step only when Mitchel supplies the text himself and asks for it to be converted as is.
+
+## Humanize
+
+Load the humanizer skill (`humanizer:humanizer` or `humanizer`, whichever is available) and run it in **file mode** on the .md: it reads the whole file, rewrites the prose and writes only the final text back. Do not show Mitchel the intermediate draft or the list of patterns; mention in one line that the text was humanized.
+
+The pass changes prose only. Keep front matter, the meaning of headings, table data, numbers, names, dates, amounts, code blocks, inline code, paths, link targets, image paths and callout markers (`> [!NOTE]` …) exactly as they are.
+
+If no humanizer skill is available (for example on claude.ai without it uploaded), do the pass yourself with this checklist, strongest tells first:
+
+1. **No "not X but Y"** contrasts, including the split form across two sentences. State the point.
+2. **No one-line closers** that repeat the paragraph ("Dat is de kern.", "That matters."), no rows of fragments.
+3. **No staged openers** ("Laten we kijken naar", "Here's the thing", "Eerlijk gezegd?") and no sayings that sound deep ("in de kern", "at its core", "the real question is").
+4. **No arguing with no one**: drop defences against objections nobody raised.
+5. **No forced triads**: lists of three only when there are three things.
+6. **No em or en dashes** (— –) in the prose. Use a full stop, comma, colon or parentheses.
+7. **No inflation or sales language**: cruciaal, essentieel, naadloos, robuust, krachtig, baanbrekend, game-changer, seamless, robust, leverage, delve, pivotal, landscape, journey.
+8. **No bold labels** at the start of every list item or paragraph, no title case in headings.
+9. **No filler or chat leftovers**: "Ik hoop dat dit helpt", "Hieronder vind je", "Great question", summaries that repeat the document.
+10. **Vary sentence length** and keep specific details. Where a sentence is generic, make it concrete with a fact from the request, or make it shorter.
+
+Then reread the whole text once more for dashes, contrasts and closers, the tells that most often survive a rewrite.
+
+Nothing guarantees that an AI detector scores the text as human. The goal is text Mitchel would have written: plain, specific, in his voice.
 
 ## Front matter
 
